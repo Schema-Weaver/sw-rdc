@@ -1,0 +1,75 @@
+{
+  "name": "@schema-weaver/rdc",
+  "version": "0.1.0",
+  "description": "Revenue Data Connector (SW RDC) — Read-only, zero-storage revenue data connector and MCP engine for Razorpay, Stripe, Cashfree, and billing APIs.",
+  "license": "MIT",
+  "author": "Schema Weaver <vivek@schemaweaver.dev>",
+  "homepage": "https://github.com/Schema-Weaver/sw-rdc#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Schema-Weaver/sw-rdc.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Schema-Weaver/sw-rdc/issues"
+  },
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.cjs"
+    },
+    "./mcp": {
+      "types": "./dist/mcp/server.d.ts",
+      "import": "./dist/mcp/server.mjs",
+      "require": "./dist/mcp/server.cjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "sw-rdc": "./dist/cli.cjs"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "sw-rdc",
+    "revenue-data-connector",
+    "revenue-analytics",
+    "razorpay",
+    "stripe",
+    "cashfree",
+    "billing",
+    "mcp",
+    "model-context-protocol",
+    "schema-weaver",
+    "read-only",
+    "zero-storage"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "prepublishOnly": "npm run build"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.0",
+    "tsup": "^8.5.1",
+    "typescript": "^5.9.3",
+    "vitest": "^4.1.12"
+  }
+}
